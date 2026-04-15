@@ -1,0 +1,68 @@
+project plannig document here 
+*****************
+home page content 
+*****************
+navbar and footer bar in every page
+hero part document
+what i do 
+featured project 
+Main Heading:
+Hi, I'm Sital Nayak 👋
+ Subheading:
+MERN Stack Developer
+Short Introduction:
+I build responsive and user-friendly web applications using modern technologies like React, Node.js, and MongoDB. Passionate about learning and creating impactful digital solutions.
+ Buttons:
+.View My Projects
+.Contact Me
+
+********************
+about me page content 
+*********************
+.Short paragraph (5–6 lines)
+.Your learning journey
+.What you are currently focusing on
+.Career goal
+
+********************
+project page content
+*********************
+.Project Name
+.Short description
+.Technologies used
+.Live Demo link
+.GitHub link
+
+
+********************
+skills page content
+********************
+fronted: 
+.HTML
+.CSS
+.JS
+.React
+
+Backend:
+.Node.JS
+.Express.js
+
+Database:
+.MongDB
+
+********************
+contact page content
+********************
+.Email
+.GitHub
+.LinkedIn
+.Optional contact form 
+
+about page content :
+Hi, I'm Sital Nayak — an aspiring MERN Stack Developer passionate about building modern and user-friendly web applications.
+
+I specialize in developing full-stack applications using the MERN stack (MongoDB, Express.js, React, and Node.js). I enjoy turning 
+ideas into functional digital experiences while continuously improving my skills.
+
+My goal is to grow as a professional developer and contribute to impactful projects that make technology
+ more accessible and useful for people.

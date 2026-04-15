@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /node_modules/
+Disallow: /admin/
+Disallow: /private/
+
+Sitemap: https://sitalnayak.com/sitemap.xml

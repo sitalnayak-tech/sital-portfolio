@@ -1,0 +1,208 @@
+.sital-contact-page {
+  padding: 100px 20px;
+  background: #020823;
+  color: #ffffff;
+}
+
+.sital-contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sital-contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sital-contact-tag {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 30px;
+  font-size: 14px;
+  color: #38bdf8;
+  background: rgba(255,255,255,0.04);
+  margin-bottom: 18px;
+}
+
+.sital-contact-header h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.sital-contact-header p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.sital-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.sital-contact-info,
+.sital-contact-form-wrap {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 35px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+}
+
+.sital-info-card h3 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.sital-info-card p {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.sital-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+}
+
+.sital-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.sital-icon i {
+  font-size: 20px;
+}
+.sital-info-box h4 {
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+.sital-info-box p {
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.sital-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.sital-social-links a {
+  text-decoration: none;
+  color: #ffffff;
+  padding: 10px 10px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  transition: 0.3s ease;
+}
+
+.sital-social-links a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.sital-contact-form {
+  width: 100%;
+}
+
+.sital-form-row {
+  margin-bottom: 20px;
+}
+
+.sital-form-row:first-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.sital-contact-form input,
+.sital-contact-form textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+.sital-contact-form input::placeholder,
+.sital-contact-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+.sital-contact-form input:focus,
+.sital-contact-form textarea:focus {
+  border-color: #38bdf8;
+}
+
+.sital-contact-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.sital-contact-btn:hover {
+  background: #0ea5e9;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 991px) {
+  .sital-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sital-contact-header h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sital-contact-page {
+    padding: 70px 15px;
+  }
+
+  .sital-contact-header h1 {
+    font-size: 30px;
+  }
+
+  .sital-contact-form-wrap,
+  .sital-contact-info {
+    padding: 24px;
+  }
+
+  .sital-form-row:first-child {
+    grid-template-columns: 1fr;
+  }
+}

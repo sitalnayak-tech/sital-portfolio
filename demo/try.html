@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Portfolio</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- FontAwesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0, 132, 255, 0.18), transparent 30%),
+        linear-gradient(180deg, #010b16 0%, #03111f 40%, #041427 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #e9edf2;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1b3e8f;
+      text-transform: lowercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu li a {
+      color: #0d1520;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .nav-menu li a:hover,
+    .nav-menu li a.active {
+      color: #009dff;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #111;
+      border-radius: 5px;
+    }
+
+    /* PROJECT SECTION */
+    .projects-section {
+      padding: 80px 0 90px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 34px;
+      color: #ffffff;
+    }
+
+    .project-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.05);
+      color: #d9e6f2;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, #2ad1ff, #25b7ff);
+      color: #08121e;
+      border-color: transparent;
+      box-shadow: 0 0 25px rgba(42, 209, 255, 0.35);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .project-card {
+      background: linear-gradient(180deg, rgba(9, 26, 43, 0.98), rgba(5, 22, 40, 0.95));
+      border: 1px solid rgba(68, 129, 196, 0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.35s ease;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(42, 209, 255, 0.32);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 255px;
+      overflow: hidden;
+      position: relative;
+      background: #09131e;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.05);
+    }
+
+    .project-content {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-top-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .project-top-tags span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #9ec6ee;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .project-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #c4d2de;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 86px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .project-btn-outline {
+      color: #f3f7fb;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .project-btn-outline:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .project-btn-primary {
+      color: #04131f;
+      background: linear-gradient(135deg, #2ad1ff, #25b7ff);
+      border: none;
+      box-shadow: 0 8px 18px rgba(37, 183, 255, 0.28);
+    }
+
+    .project-btn-primary:hover {
+      color: #04131f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(37, 183, 255, 0.38);
+    }
+
+    .project-card.hide {
+      display: none !important;
+    }
+
+    /* FOOTER */
+    .footer-section {
+      background: #06111d;
+      padding: 55px 0 0;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-logo {
+      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .footer-text {
+      color: #c1cfdb;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .footer-heading {
+      color: #fff;
+      margin-bottom: 18px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links li a {
+      color: #c1cfdb;
+      transition: 0.3s ease;
+    }
+
+    .footer-links li a:hover {
+      color: #2ad1ff;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-icons a {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: #2ad1ff;
+      color: #03101a;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 34px;
+      padding: 18px 0;
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      color: #c1cfdb;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1399px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 991px) {
+      .section-title {
+        font-size: 42px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 78px;
+        right: 20px;
+        background: #eef2f6;
+        flex-direction: column;
+        width: 220px;
+        padding: 18px;
+        border-radius: 12px;
+        display: none;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      }
+
+      .nav-menu.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .projects-section {
+        padding: 60px 0 70px;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-image {
+        height: 230px;
+      }
+
+      .filter-btn {
+        font-size: 14px;
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">portfolio</a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#" class="active">Project</a></li>
+        <li><a href="#">Skills</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Projects Section -->
+  <section class="projects-section">
+    <div class="container">
+      <h2 class="section-title">Selected Projects &amp; Case Studies</h2>
+
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ai">AI</button>
+        <button class="filter-btn" data-filter="ui">UI / UX</button>
+        <button class="filter-btn" data-filter="webapp">Web App</button>
+        <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+        <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card" data-category="ui webapp">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Modern Portfolio Website">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>UI</span>
+              <span>Design • Figma</span>
+            </div>
+            <h3 class="project-title">Modern Portfolio Website</h3>
+            <p class="project-desc">
+              Sleek personal site with animated sections and a lightweight CMS for posts.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Live</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="ecommerce webapp">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?q=80&w=1200&auto=format&fit=crop" alt="Product Landing and Cart UI">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>E-commerce</span>
+              <span>Product • Interaction</span>
+            </div>
+            <h3 class="project-title">Product Landing &amp; Cart UI</h3>
+            <p class="project-desc">
+              High-converting product layout with micro-animations and image zooms.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Preview</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Case</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="dashboard webapp">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Analytics Dashboard">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>Dashboard</span>
+              <span>React • Charting</span>
+            </div>
+            <h3 class="project-title">Analytics Dashboard</h3>
+            <p class="project-desc">
+              Clean widgets, performant charts and a spacious layout for multi-panel data views.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Demo</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Read</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="ui">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop" alt="Design System Kit">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>UI</span>
+              <span>Component Kit</span>
+            </div>
+            <h3 class="project-title">Design System Kit</h3>
+            <p class="project-desc">
+              A modular component library with tokens, states and responsive behaviors.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Gallery</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Docs</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="ai webapp">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop" alt="AI Content Generator">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>AI</span>
+              <span>Web App • Automation</span>
+            </div>
+            <h3 class="project-title">AI Content Generator</h3>
+            <p class="project-desc">
+              Smart content generation platform with prompt workflows and fast output delivery.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Live</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="ai dashboard">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1674027392880-75179fdb1f90?q=80&w=1200&auto=format&fit=crop" alt="AI Insights Dashboard">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>AI</span>
+              <span>Dashboard • Insights</span>
+            </div>
+            <h3 class="project-title">AI Insights Dashboard</h3>
+            <p class="project-desc">
+              Data intelligence dashboard that summarizes reports and recommends actions.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Demo</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Case</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="webapp">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Business Web Application">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>Web App</span>
+              <span>Business • Workflow</span>
+            </div>
+            <h3 class="project-title">Business Workflow App</h3>
+            <p class="project-desc">
+              Productivity-driven web application to manage tasks, teams and approvals.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Live</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="ecommerce">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop" alt="Online Store Dashboard">
+          </div>
+          <div class="project-content">
+            <div class="project-top-tags">
+              <span>E-commerce</span>
+              <span>Store • Sales</span>
+            </div>
+            <h3 class="project-title">Online Store Dashboard</h3>
+            <p class="project-desc">
+              Store management experience with product tracking, orders and revenue analysis.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="project-btn project-btn-outline" target="_blank">Preview</a>
+              <a href="#" class="project-btn project-btn-primary" target="_blank">Read</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h4 class="footer-logo">Portfolio</h4>
+          <p class="footer-text">
+            MERN Stack Developer building modern, scalable and responsive web
+            applications with clean UI and strong performance.
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5 class="footer-heading">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Project</a></li>
+            <li><a href="#">Skills</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 mb-4">
+          <h5 class="footer-heading">Connect With Me</h5>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Portfolio • Passionate About Building the Future of the Web 🌐</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Navbar
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("navMenu");
+
+    hamburger.addEventListener("click", () => {
+      navMenu.classList.toggle("show");
+    });
+
+    // Project Filter
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filterValue = button.getAttribute("data-filter");
+
+        filterButtons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        projectCards.forEach((card) => {
+          const categoryText = card.getAttribute("data-category") || "";
+          const categories = categoryText.toLowerCase().split(" ");
+
+          if (filterValue === "all" || categories.includes(filterValue)) {
+            card.classList.remove("hide");
+          } else {
+            card.classList.add("hide");
+          }
+        });
+      });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
